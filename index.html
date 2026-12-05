@@ -1,59 +1,359 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Espião de Anúncios Meta</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espião Meta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: ferramenta de trabalho, direta. IDEA: ficha de instalação de um instrumento. PICTURE: o próprio botão-favorito grande + o painel em miniatura. COLOUR: turquesa #0fb5ae dominante, tinta escura, branco. TYPE: Space Grotesk + Inter. LAYOUT: faixa título, botão, passos numerados em coluna, notas. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1517);--ink:light-dark(#10232a,#e4f1f2);--mut:light-dark(#4f6770,#9bb5bb);--t:#0fb5ae;--td:light-dark(#0a8f89,#3fd3cc);--pn:light-dark(#eef8f8,#132226);--ln:light-dark(#d4e8ea,#22383d)}
+/* VOICE: ferramenta de trabalho, direta. IDEA: mesa de pesquisa de criativos. PICTURE: a grade de anúncios ranqueados é a imagem.
+   COLOUR: turquesa #0fb5ae dominante, tinta escura, branco. TYPE: Space Grotesk títulos + Inter. LAYOUT: barra de busca no topo, chips, grade. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f8f8,#0b1416);--card:light-dark(#fff,#13211f);--ink:light-dark(#10232a,#e4f1f2);--mut:light-dark(#5b7480,#93adb3);--ln:light-dark(#d9e9eb,#22383b);--t:#0fb5ae;--td:light-dark(#0a8f89,#3fd3cc);--soft:light-dark(#e3f6f5,#163432)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1040px;margin:0 auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.1}
+button,input,select{font:inherit;color:inherit}
+input,select{min-height:42px;padding:8px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--card);font-size:16px}
+button{min-height:42px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--td);background:transparent;color:var(--td);font-weight:600;cursor:pointer}
+button.p{background:var(--t);border-color:var(--t);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--td);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,14px)}
+.hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>.top{background:var(--t);color:#fff}.top h1{font-size:clamp(32px,5vw,48px)}.top p{max-width:62ch;margin:12px 0 0;font-size:17px}
-.inst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
-.bm{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:16px 22px;border-radius:12px;font:700 18px "Space Grotesk",sans-serif;text-decoration:none;cursor:grab;box-shadow:0 8px 0 var(--td)}
-.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--td);background:transparent;color:var(--td);font:600 15px Inter,sans-serif;cursor:pointer;margin-top:16px}
-.btn:focus-visible,.bm:focus-visible{outline:3px solid var(--td);outline-offset:3px}
-.ok{color:var(--td);font-size:14px;margin-left:8px}
-.mini{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px}
-.mini .h{background:var(--t);color:#fff;border-radius:8px;padding:8px 10px;font-weight:700;font-size:14px}
-.ad{display:flex;gap:10px;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px;margin-top:8px}
-.th{width:54px;height:54px;border-radius:8px;flex:none;background:linear-gradient(135deg,var(--t),#0a5f6b)}
-.b{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:9px;background:var(--ln);margin:2px 3px 0 0}.b.s{background:var(--t);color:#fff}
-.lab{font-size:13px;color:var(--mut);margin-top:8px}
-@media(max-width:700px){.inst,.notes{grid-template-columns:1fr}}</style>
-<section class="band top"><div class="wrap"><h1>Espião de Anúncios Meta</h1><p>Um botão de favorito que abre um painel por cima da Biblioteca de Anúncios do Facebook. Ele rola a busca sozinho, lê cada anúncio e ranqueia os mais escalados, separa por nicho (infoproduto low ou high ticket, encapsulados, imobiliário, construtora, estética e mais) e filtra por vídeo, imagem ou carrossel.</p></div></section>
-<section class="band"><div class="wrap inst">
-<div><h2 style="font-size:28px">1. Arraste este botão para a barra de favoritos</h2>
-<p style="color:var(--mut)">No Chrome, mostre a barra com Ctrl+Shift+B (Mac: Cmd+Shift+B) e arraste o botão escuro até ela.</p>
-<a class="bm" id="bm" href="#">🔎 Espião Meta Ads</a><br>
-<button class="btn" id="cp">Copiar código do favorito</button><span class="ok" id="ok"></span>
-<p class="lab">Se arrastar não funcionar: clique com o botão direito na barra de favoritos → Adicionar página → nome "Espião Meta Ads" → em URL cole o código copiado.</p></div>
-<div class="mini" aria-label="Prévia do painel"><div class="h">🔎 Espião de Anúncios Meta</div>
-<div class="ad"><div class="th"></div><div><b>#1 · Loja Exemplo</b><br><span class="b s">Escala 112</span><span class="b">Vídeo</span><span class="b">62 dias</span><span class="b">6 versões</span><span class="b">início 05/10/2026</span></div></div>
-<div class="ad"><div class="th" style="background:linear-gradient(135deg,#f2b84b,#c86b1e)"></div><div><b>#2 · Curso Exemplo</b><br><span class="b s">Escala 93</span><span class="b">Imagem</span><span class="b">93 dias</span><span class="b">1 versão</span></div></div>
-<p class="lab">Prévia ilustrativa — os dados reais vêm da sua busca.</p></div>
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--t);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+header h1{font-size:24px}
+header small{display:block;font:500 13px Inter,sans-serif;opacity:.9}
+header button{border-color:#fff;color:#fff;white-space:nowrap;flex:none}
+.search{background:var(--card);border-bottom:1px solid var(--ln)}
+.search form{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(5,minmax(0,1fr)) auto;gap:8px;padding-block:14px;align-items:end}
+.search label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut);font-weight:600}
+.prog{display:flex;align-items:center;gap:10px;padding:10px 0;color:var(--mut);font-size:14px}
+.bar{flex:1;height:6px;border-radius:3px;background:var(--ln);overflow:hidden}
+.bar i{display:block;height:100%;width:30%;background:var(--t);animation:mv 1.2s infinite ease-in-out}
+@keyframes mv{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+.hist{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:12px;font-size:13px;align-items:center;color:var(--mut)}
+.hist button{min-height:30px;padding:3px 10px;font-size:13px;border-width:1px}
+@media(max-width:1000px){.search form{grid-template-columns:repeat(3,minmax(0,1fr))}.search form .q{grid-column:1/-1}}
+@media(max-width:560px){.search form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header><div class="wrap"><div><h1>Espião Meta</h1><small>Anúncios mais escalados da Biblioteca da Meta, por nicho e formato</small></div><button id="bCfg" type="button">⚙ Chave Apify</button></div></header>
+<section class="search"><div class="wrap">
+<form id="f">
+<label class="q">Palavra-chave, concorrente ou link da página<input id="q" placeholder="ex.: apartamento beira mar, harmonização facial, mentoria" required></label>
+<label>País<select id="pais"><option value="BR">Brasil</option><option value="PT">Portugal</option><option value="US">Estados Unidos</option><option value="AR">Argentina</option><option value="MX">México</option><option value="ES">Espanha</option><option value="ALL">Todos</option></select></label>
+<label>Status<select id="st"><option value="active">Ativos</option><option value="all">Ativos e inativos</option><option value="inactive">Inativos</option></select></label>
+<label>Formato<select id="mt"><option value="all">Todos</option><option value="video">Vídeo</option><option value="image">Imagem</option></select></label>
+<label>Quantidade<input id="qtd" type="number" min="10" max="1000" step="10" value="100"></label>
+<label>Desde<input id="desde" type="date"></label>
+<button class="p" id="bGo" type="submit">Buscar</button>
+</form>
+<div class="prog hide" id="prog"><span id="progT">Buscando…</span><div class="bar"><i></i></div><button type="button" id="bAbort" style="min-height:32px;padding:3px 10px">Cancelar</button></div>
+<div class="hist" id="hist"></div>
 </div></section>
-<style>ol.st{margin:0;padding:0;list-style:none;display:grid;gap:14px;max-width:760px}ol.st li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
-ol.st .n{width:40px;height:40px;border-radius:50%;background:var(--t);color:#fff;display:grid;place-items:center;font:700 18px "Space Grotesk",sans-serif}
-.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}.note{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px}.note h3{margin:0 0 6px;font-size:17px}.note p{margin:0;color:var(--mut);font-size:15px}@media(max-width:700px){.notes{grid-template-columns:1fr}}</style>
-<section class="band" style="padding-top:0"><div class="wrap"><h2 style="font-size:28px;margin-bottom:16px">2. Como usar</h2>
-<ol class="st">
-<li><span class="n">1</span><div>Abra <a href="https://www.facebook.com/ads/library/" style="color:var(--td)">facebook.com/ads/library</a>, escolha <b>Brasil</b> e <b>Todos os anúncios</b>, e pesquise uma palavra do nicho (ex.: "apartamento João Pessoa", "curso teclado") ou o nome de um concorrente.</div></li>
-<li><span class="n">2</span><div>Com os resultados na tela, clique no favorito <b>🔎 Espião Meta Ads</b>. O painel abre à direita.</div></li>
-<li><span class="n">3</span><div>Clique em <b>Rolar e escanear</b>. Ele desce a página sozinho até juntar a quantidade escolhida (padrão 150) e depois mostra o ranking.</div></li>
-<li><span class="n">4</span><div>Filtre por <b>Vídeo / Imagem / Carrossel</b>, ordene por <b>Mais escalados</b>, <b>Início mais antigo</b> ou <b>Início mais recente</b>, defina um mínimo de dias e exporte em <b>CSV</b> se quiser guardar.</div></li>
-<li><span class="n">5</span><div>Clique numa <b>categoria</b> (chips coloridos) para ver só aquele nicho. Para criar o seu, escreva no campo <b>Nova categoria</b> no formato <i>Nome: palavra1, palavra2</i> — ela fica salva no seu Chrome e passa na frente das categorias padrão.</div></li>
-</ol></div></section>
-<section class="band" style="padding-top:0"><div class="wrap"><h2 style="font-size:28px;margin-bottom:16px">Como ele decide o que está "escalado"</h2>
-<div class="notes">
-<div class="note"><h3>Dias no ar</h3><p>Anúncio que perde dinheiro é desligado rápido. Quanto mais tempo ativo, maior a chance de estar dando lucro.</p></div>
-<div class="note"><h3>Versões</h3><p>Quando a Meta mostra "X anúncios usam esse criativo", o anunciante duplicou o mesmo criativo em vários conjuntos — sinal clássico de escala.</p></div>
-<div class="note"><h3>Índice de escala</h3><p>Dias no ar + 10 pontos por versão extra. Anúncios inativos valem metade. É uma estimativa: a Meta não mostra gasto nem resultado de anúncios comerciais.</p></div>
-<div class="note"><h3>Categorias e ticket</h3><p>A categoria sai das palavras do anúncio, do nome da página e do site de destino. Infoproduto com preço abaixo de R$ 100 é low ticket; acima disso (parcelas somadas) ou com mentoria, aplicação, imersão e afins, vai para médio/high ticket. Um anúncio pode ganhar uma segunda categoria quando mistura nichos.</p></div>
-<div class="note" style="grid-column:1/-1"><h3>Limites</h3><p>O painel lê o que a Biblioteca exibe na tela. Se a Meta mudar o layout da página, o leitor pode precisar de ajuste. Funciona com a página em português ou inglês.</p></div>
-</div></div></section>
-<script>{const CODE="(async () => {\n  if (window.__vspy) { window.__vspy.panel.remove(); }\n  const S = { map: new Map(), stop: false, busy: false };\n  const ID_RE = /(?:Identifica[\u00e7c][\u00e3a]o da biblioteca|ID da biblioteca|Library ID)\\s*:?\\s*(\\d{6,})/i;\n  const ID_RE_G = /(?:Identifica[\u00e7c][\u00e3a]o da biblioteca|ID da biblioteca|Library ID)\\s*:?\\s*\\d{6,}/gi;\n  const MES = { jan: 0, fev: 1, feb: 1, mar: 2, abr: 3, apr: 3, mai: 4, may: 4, jun: 5, jul: 6, ago: 7, aug: 7, set: 8, sep: 8, out: 9, oct: 9, nov: 10, dez: 11, dec: 11 };\n  const DATE_PT = /(\\d{1,2})\\s+de\\s+([a-z\u00e7]{3})[a-z\u00e7]*\\.?\\s+de\\s+(\\d{4})/gi;\n  const DATE_EN = /\\b([A-Z][a-z]{2})[a-z]*\\.?\\s+(\\d{1,2}),\\s+(\\d{4})/g;\n  const DATE_NUM = /\\b(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})\\b/g;\n  // ---------- categorias ----------\n  // Palavras sem acento. \"!\" na frente = sinal forte (vale 3). \"$\" no fim = palavra inteira.\n  const BASE_CATS = [\n    ['Encapsulados / suplementos', '!encapsul,!capsula,!suplement,termogenic,colagen,creatina,whey$,multivitamin,vitamina,!nutraceut,frascos,potes$,gomas$,gummies,seca barriga,queima de gordura,emagrecedor,anvisa,detox$,compre 3,compre 2'],\n    ['Mercado imobili\u00e1rio', '!imovel,!imoveis,!imobiliaria,!corretor,!creci,apartamento,apto$,casa a venda,casas a venda,aluguel,alugar,condominio,terreno,lote$,lotes$,quartos,suite$,suites$,beira mar,pe na areia,metros quadrados,m2$,m\u00b2,financiamento,minha casa minha vida,mcmv,studio$,studios$,flat$,cobertura,vista mar,area de lazer,rooftop'],\n    ['Construtora / incorporadora', '!construtora,!incorporadora,empreendimento,lancamento imobiliario,na planta,entrega prevista,decorado,stand de vendas,breve lancamento,residencial,obras$,engenharia,unidades$,tabela de vendas'],\n    ['Cl\u00ednica de est\u00e9tica', '!estetica,!harmonizacao,!botox,toxina botulinica,preenchimento,bioestimulador,limpeza de pele,depilacao,criolipolise,drenagem,peeling,microagulhamento,rinomodelacao,bichectomia,fios de pdo,micropigmentacao,sobrancelha,cilios,lash$,lipo$,papada,flacidez,celulite,estrias,avaliacao gratuita,procedimento,clinica'],\n    ['Odontologia', '!dentista,!odonto,implante dentario,implantes dentarios,lente de contato dental,lentes de contato dental,facetas,clareamento,ortodont,aparelho dental,protese dentaria,sorriso'],\n    ['Sa\u00fade / m\u00e9dicos', '!medico,!medica$,consulta,cardiolog,dermatolog,nutricionista,psicolog,fisioterap,exames,laboratorio,plano de saude,telemedicina,ginecolog,pediatra,oftalmo,ortoped'],\n    ['Infoproduto low ticket', ''],\n    ['Infoproduto m\u00e9dio / high ticket', ''],\n    ['Concursos', '!concurso,!edital,policia,pm-,pmsp,pm sp,aprovacao,aprovado,banca$,questoes,cespe,fgv$,vunesp,servidor publico'],\n    ['Religioso / cat\u00f3lico', '!catolic,!biblia,!terco,oracao,oracoes,jesus,deus$,igreja,santo$,santa$,nossa senhora,maria$,evangel,devocional,salmo,novena,fe$,cristao,crista$'],\n    ['Moda / roupas e cal\u00e7ados', '!moda$,vestido,blusa,calca$,jeans,roupas,look$,looks$,tenis$,sandalia,bolsa$,bolsas$,colecao,plus size,lingerie,moda praia,biquini,camiseta,camisa$,body$,conjunto$'],\n    ['Beleza / cosm\u00e9ticos', 'perfume,maquiagem,batom,shampoo,cabelo,skincare,serum$,hidratante,cosmetic,progressiva,kit capilar,base$,protetor solar'],\n    ['Eletr\u00f4nicos / celulares', '!iphone,celular,smartphone,notebook,airpods,apple watch,xiaomi,samsung,fone de ouvido,carregador,ipad,macbook'],\n    ['Finan\u00e7as / cr\u00e9dito / investimentos', '!investimento,!emprestimo,renda fixa,acoes$,bolsa de valores,trader,day trade,cripto,bitcoin,credito,consignado,cartao de credito,limpar nome,score$,consorcio,seguro$,fgts,renda extra'],\n    ['Advocacia / jur\u00eddico', '!advogad,!advocacia,juridic,inss$,aposentadoria,revisao da vida toda,indenizacao,bpc$,loas$,trabalhista,direito do'],\n    ['Educa\u00e7\u00e3o / faculdade / idiomas', '!faculdade,graduacao,pos-graduacao,pos graduacao,ead$,vestibular,enem$,matricula,bolsa de estudo,escola,colegio,ingles$,espanhol,idiomas'],\n    ['Fitness / academia', '!academia,musculacao,crossfit,personal trainer,pilates,treino funcional,hipertrofia'],\n    ['Alimenta\u00e7\u00e3o / delivery', '!restaurante,!delivery,ifood,pizza,hamburguer,lanche,cardapio,marmita,acai$,doces$,bolo$,bolos$,rodizio,cafeteria'],\n    ['Automotivo', '!concessionaria,seminovo,seminovos,veiculo,carro$,carros$,moto$,motos$,test drive,oficina,funilaria,pneu,0km,auto center'],\n    ['Turismo / viagens', '!turismo,!viagem,!viagens,pacote de viagem,passagem,passagens,hotel$,pousada,resort,cruzeiro,passeio,passeios,all inclusive,milhas'],\n    ['Casa / m\u00f3veis / decora\u00e7\u00e3o', 'moveis,sofa$,colchao,decoracao,planejados,cozinha planejada,marcenaria,tapete,cortina,persiana'],\n    ['Energia solar', '!energia solar,placas solares,painel solar,paineis solares,conta de luz'],\n    ['Pet', '!pet$,!pets$,cachorro,gato$,gatos$,racao,veterinar,banho e tosa'],\n    ['Marketing / servi\u00e7os B2B', '!agencia,marketing digital,trafego pago,gestao de trafego,gestor de trafego,criacao de sites,software,sistema de gestao,crm$,automacao,chatbot,saas$,erp$,contabilidade,contador'],\n    ['E-commerce / produtos f\u00edsicos', 'frete gratis,frete gratis,envio para todo,estoque,% off,parcele,compre agora,loja$,loja oficial,achadinho,pague na entrega,oferta relampago'],\n  ];\n  const INFO = '!hotmart,!kiwify,!eduzz,!monetizze,!cakto,!kirvano,!perfectpay,!ticto,!greenn,!lastlink,!e-book,!ebook,curso online,curso$,cursos$,aula$,aulas$,pdf$,metodo,!mentoria,!consultoria,sessao estrategica,high ticket,treinamento,acesso imediato,acesso vitalicio,area de membros,guia$,planner,apostila,masterclass,webinar,imersao,desafio de,bonus,garantia de 7 dias,100% online,certificado,modulos,templates,pack$,receitas,passo a passo,do zero';\n  const HIGH = /mentoria|consultoria|aplicacao|agend(e|ar)|sessao estrategica|diagnostico|imersao|formacao|turma|lista de espera|vagas limitadas|webinar|aula gratuita|masterclass|lancamento|evento online|high ticket|ao vivo/;\n  const LOW = /e-?book|pdf|planner|apostila|acesso imediato|\\bkit\\b|\\bpack\\b|receitas|templates|por apenas|so hoje|menos de r\\$|preco de um/;\n  const CHECKOUT = /hotmart|kiwify|eduzz|monetizze|cakto|kirvano|perfectpay|ticto|greenn|lastlink|pay\\./;\n  const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');\n  const esc = (s) => s.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');\n  function compile(list) {\n    return list.split(',').map((k) => k.trim()).filter(Boolean).map((k) => {\n      let w = 1; if (k[0] === '!') { w = 3; k = k.slice(1); }\n      let whole = false; if (k.endsWith('$')) { whole = true; k = k.slice(0, -1); }\n      return { w, re: new RegExp('(?:^|[^a-z0-9])' + esc(norm(k)) + (whole ? '(?![a-z0-9])' : '')) };\n    });\n  }\n  const LS = 'vspy_cats';\n  let custom = [];\n  try { custom = JSON.parse(localStorage.getItem(LS) || '[]'); } catch (e) {}\n  let CATS = [];\n  const INFO_K = compile(INFO);\n  function buildCats() {\n    CATS = custom.map(([n, k]) => ({ n, k: compile(k), custom: true })).concat(BASE_CATS.map(([n, k]) => ({ n, k: compile(k) })));\n  }\n  buildCats();\n  function hits(keys, s) { let t = 0; for (const k of keys) if (k.re.test(s)) t += k.w; return t; }\n  function precos(s) {\n    const out = [];\n    const num = (v) => +v.replace(/\\./g, '').replace(',', '.');\n    let m; const reP = /(?:(\\d{1,2})\\s?x\\s?(?:de\\s)?)?r\\$\\s?(\\d{1,3}(?:\\.\\d{3})*(?:,\\d{1,2})?|\\d+(?:,\\d{1,2})?)/g;\n    while ((m = reP.exec(s))) { const v = num(m[2]); if (v > 0) out.push(m[1] ? v * +m[1] : v); }\n    return out;\n  }\n  function classify(txt, pagina, destino) {\n    const s = norm(txt + ' ' + destino), p = norm(pagina);\n    const sc = [];\n    for (const c of CATS) {\n      if (!c.k.length) continue;\n      const v = hits(c.k, s) + 2 * hits(c.k, p) + (c.custom ? 2 * hits(c.k, s) : 0);\n      if (v) sc.push([c.n, v]);\n    }\n    const info = hits(INFO_K, s) + (CHECKOUT.test(norm(destino)) ? 5 : 0);\n    let ticket = '';\n    if (info >= 2) {\n      const pr = precos(s);\n      const max = pr.length ? Math.max(...pr) : 0;\n      if (max) ticket = max < 100 ? 'low' : 'high';\n      else ticket = HIGH.test(s) && !LOW.test(s) ? 'high' : 'low';\n      sc.push([ticket === 'low' ? 'Infoproduto low ticket' : 'Infoproduto m\u00e9dio / high ticket', info + 1, max]);\n    }\n    sc.sort((a, b) => b[1] - a[1]);\n    if (!sc.length) return { cats: ['Outros'], preco: 0 };\n    const cats = [sc[0][0]];\n    if (sc[1] && sc[1][1] >= 2 && sc[1][1] >= sc[0][1] * 0.4) cats.push(sc[1][0]);\n    const inf = sc.find((x) => x[2] !== undefined);\n    return { cats, preco: inf ? inf[2] : 0 };\n  }\n  const PAL = ['#0fb5ae', '#e07a2e', '#7a5af5', '#d6336c', '#2f9e44', '#1c7ed6', '#b08900', '#c2255c', '#0b7285', '#862e9c', '#5c940d', '#e8590c'];\n  const catColor = (n) => { if (n === 'Outros') return '#8a9ba1'; let i = CATS.findIndex((c) => c.n === n); if (i < 0) i = n.length; return PAL[i % PAL.length]; };\n\n  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));\n  const h = (t, css, txt) => { const e = document.createElement(t); if (css) e.style.cssText = css; if (txt != null) e.textContent = txt; return e; };\n  const fmt = (d) => d ? d.toLocaleDateString('pt-BR') : '\u2014';\n\n  function datesIn(s) {\n    const out = [];\n    let m;\n    for (const re of [DATE_PT, DATE_EN, DATE_NUM]) {\n      re.lastIndex = 0;\n      while ((m = re.exec(s))) {\n        let d = null;\n        if (re === DATE_NUM) d = new Date(+m[3], +m[2] - 1, +m[1]);\n        else if (re === DATE_EN) { const mo = MES[m[1].toLowerCase()]; if (mo != null) d = new Date(+m[3], mo, +m[2]); }\n        else { const mo = MES[m[2].toLowerCase()]; if (mo != null) d = new Date(+m[3], mo, +m[1]); }\n        if (d && !isNaN(d)) out.push({ i: m.index, d });\n      }\n    }\n    return out.sort((a, b) => a.i - b.i).map((x) => x.d);\n  }\n\n  function cardFor(node) {\n    let el = node.parentElement;\n    while (el && el.parentElement && el.parentElement !== document.body) {\n      const n = (el.parentElement.textContent.match(ID_RE_G) || []).length;\n      if (n > 1) break;\n      el = el.parentElement;\n    }\n    return el;\n  }\n\n  function parse(card, id) {\n    const txt = card.innerText || card.textContent || '';\n    const inactive = /\\bInativo\\b|\\bInactive\\b/i.test(txt);\n    const active = !inactive && /\\bAtivo\\b|\\bActive\\b/i.test(txt);\n    let line = (txt.match(/(?:Veicula[\u00e7c][\u00e3a]o iniciada em|Started running on)[^\\n]*/i) || [])[0];\n    if (!line) { const idx = txt.search(ID_RE); line = txt.slice(Math.max(0, idx), idx + 300); }\n    let ds = datesIn(line);\n    if (!ds.length) ds = datesIn(txt);\n    const start = ds[0] || null;\n    const end = inactive && ds[1] ? ds[1] : new Date();\n    const dias = start ? Math.max(1, Math.round((end - start) / 864e5) + 1) : 0;\n    let vers = 1;\n    const vm = txt.match(/(\\d+)\\s+(?:an[\u00fau]ncios|ads)\\s+(?:usam|use)/i);\n    if (vm) vers = +vm[1];\n    else if (/v[\u00e1a]rias vers[\u00f5o]es|multiple versions/i.test(txt)) vers = 2;\n    const video = card.querySelector('video');\n    const imgs = [...card.querySelectorAll('img')].filter((i) => {\n      const r = i.getBoundingClientRect();\n      return r.width >= 100 || i.naturalWidth >= 200 || (+i.getAttribute('width') || 0) >= 200;\n    });\n    let tipo = 'Texto/Outro';\n    if (video) tipo = 'V\u00eddeo';\n    else if (imgs.length >= 2) tipo = 'Carrossel';\n    else if (imgs.length === 1) tipo = 'Imagem';\n    let thumb = video ? (video.getAttribute('poster') || '') : '';\n    if (!thumb && imgs.length) thumb = imgs[0].currentSrc || imgs[0].src;\n    let pagina = '\u2014';\n    for (const a of card.querySelectorAll('a[href]')) {\n      const t = (a.textContent || '').trim();\n      if (t.length > 1 && /facebook\\.com\\/(?!ads\\/library|l\\.php)/.test(a.href) && !/ver detalhes|see ad details|see summary/i.test(t)) { pagina = t; break; }\n    }\n    const copyEl = card.querySelector('div[style*=\"pre-wrap\"]');\n    const copy = (copyEl ? copyEl.textContent : '').trim();\n    let destino = '';\n    const out = card.querySelector('a[href*=\"l.facebook.com/l.php\"], a[href^=\"http\"]:not([href*=\"facebook.com\"])');\n    if (out) {\n      try { let u = new URL(out.href); if (u.searchParams.get('u')) u = new URL(u.searchParams.get('u')); destino = u.hostname.replace(/^www\\./, ''); } catch (e) {}\n    }\n    const score = Math.round((dias + 10 * (vers - 1)) * (active ? 1 : 0.5));\n    const raw = (copy + ' ' + txt).replace(ID_RE_G, '');\n    const { cats, preco } = classify(raw, pagina, destino);\n    return { id, pagina, tipo, start, dias, vers, active, inactive, copy, thumb, destino, score, raw, cats, preco, el: card };\n  }\n\n  function scan() {\n    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {\n      acceptNode: (n) => (ID_RE.test(n.nodeValue) && !panel.contains(n) ? 1 : 3),\n    });\n    let n;\n    while ((n = w.nextNode())) {\n      const id = (n.nodeValue.match(ID_RE) || [])[1];\n      if (!id) continue;\n      const card = cardFor(n);\n      if (!card) continue;\n      const prev = S.map.get(id);\n      const ad = parse(card, id);\n      if (prev && prev.thumb && !ad.thumb) ad.thumb = prev.thumb;\n      S.map.set(id, ad);\n    }\n  }\n\n  // ---------- painel ----------\n  const T = '#0fb5ae';\n  const panel = h('div', 'position:fixed;top:0;right:0;width:500px;height:100vh;background:#fff;color:#1c2b36;z-index:2147483647;box-shadow:-6px 0 24px rgba(0,0,0,.18);display:flex;flex-direction:column;font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;');\n  window.__vspy = { panel };\n  const head = h('div', `background:${T};color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;`);\n  head.append(h('div', 'font-weight:700;font-size:15px;', '\ud83d\udd0e Espi\u00e3o de An\u00fancios Meta'));\n  const close = h('button', 'background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer;', '\u00d7');\n  close.onclick = () => { S.stop = true; panel.remove(); };\n  head.append(close);\n  panel.append(head);\n\n  const ctrl = h('div', 'padding:10px 14px;border-bottom:1px solid #e3eef0;display:flex;flex-direction:column;gap:8px;');\n  const row = (...els) => { const r = h('div', 'display:flex;gap:6px;align-items:center;flex-wrap:wrap;'); r.append(...els); return r; };\n  const btn = (t, primary) => { const b = h('button', `padding:6px 10px;border-radius:6px;cursor:pointer;font:inherit;font-weight:600;border:1px solid ${T};background:${primary ? T : '#fff'};color:${primary ? '#fff' : T};`, t); return b; };\n  const sel = (opts) => { const s = h('select', 'padding:5px;border:1px solid #cfdfe2;border-radius:6px;font:inherit;'); for (const [v, l] of opts) { const o = h('option', '', l); o.value = v; s.append(o); } return s; };\n  const inp = (v, w) => { const i = h('input', `width:${w}px;padding:5px;border:1px solid #cfdfe2;border-radius:6px;font:inherit;`); i.type = 'number'; i.value = v; return i; };\n\n  const qtd = inp(150, 70);\n  const bScroll = btn('Rolar e escanear', true);\n  const bStop = btn('Parar');\n  const bScan = btn('Escanear tela');\n  const bCsv = btn('CSV');\n  ctrl.append(row(h('span', '', 'Carregar at\u00e9'), qtd, h('span', '', 'an\u00fancios'), bScroll, bStop));\n  ctrl.append(row(bScan, bCsv));\n  const fTipo = sel([['', 'Todos os formatos'], ['V\u00eddeo', 'V\u00eddeo'], ['Imagem', 'Imagem'], ['Carrossel', 'Carrossel'], ['Texto/Outro', 'Outro']]);\n  const fOrd = sel([['score', 'Mais escalados'], ['antigos', 'In\u00edcio mais antigo'], ['recentes', 'In\u00edcio mais recente'], ['vers', 'Mais vers\u00f5es'], ['dias', 'Mais dias no ar']]);\n  const fAtivo = h('input'); fAtivo.type = 'checkbox'; fAtivo.checked = true;\n  const fMin = inp(0, 55);\n  const fBusca = h('input', 'flex:1;min-width:120px;padding:5px;border:1px solid #cfdfe2;border-radius:6px;font:inherit;'); fBusca.placeholder = 'filtrar por p\u00e1gina/texto';\n  const lAtivo = h('label', 'display:flex;gap:4px;align-items:center;'); lAtivo.append(fAtivo, h('span', '', 'S\u00f3 ativos'));\n  ctrl.append(row(fTipo, fOrd, lAtivo));\n  ctrl.append(row(h('span', '', 'M\u00edn. dias'), fMin, fBusca));\n  const nova = h('input', 'flex:1;min-width:160px;padding:5px;border:1px solid #cfdfe2;border-radius:6px;font:inherit;');\n  nova.placeholder = 'Nova categoria \u2014 ex.: B\u00edblia: biblia, etiope, 88 livros';\n  const bNova = btn('\uff0b Categoria');\n  ctrl.append(row(nova, bNova));\n  const minhas = h('div', 'display:flex;gap:6px;flex-wrap:wrap;');\n  ctrl.append(minhas);\n  const status = h('div', 'color:#5b7480;font-size:12px;', 'Pronto. Fa\u00e7a a busca na Biblioteca e clique em \"Rolar e escanear\".');\n  ctrl.append(status);\n  panel.append(ctrl);\n  const chips = h('div', 'padding:8px 10px;border-bottom:1px solid #e3eef0;display:flex;gap:6px;flex-wrap:wrap;max-height:150px;overflow:auto;background:#fff;');\n  panel.append(chips);\n  S.cat = '';\n  const list = h('div', 'flex:1;overflow:auto;padding:8px 10px;background:#f5fafb;');\n  panel.append(list);\n  document.body.append(panel);\n\n  function filtered() {\n    const q = fBusca.value.trim().toLowerCase();\n    let a = [...S.map.values()].filter((x) =>\n      (!S.cat || x.cats.includes(S.cat)) &&\n      (!fTipo.value || x.tipo === fTipo.value) &&\n      (!fAtivo.checked || !x.inactive) &&\n      x.dias >= (+fMin.value || 0) &&\n      (!q || (x.pagina + ' ' + x.copy + ' ' + x.destino).toLowerCase().includes(q)));\n    const k = fOrd.value;\n    const t = (x) => (x.start ? +x.start : 0);\n    a.sort((x, y) => k === 'antigos' ? t(x) - t(y) : k === 'recentes' ? t(y) - t(x) : k === 'vers' ? y.vers - x.vers || y.dias - x.dias : k === 'dias' ? y.dias - x.dias : y.score - x.score);\n    return a;\n  }\n\n  function badge(t, bg, fg) { return h('span', `display:inline-block;padding:1px 7px;border-radius:10px;background:${bg};color:${fg || '#1c2b36'};font-size:11px;font-weight:600;margin:0 4px 3px 0;`, t); }\n\n  function reclassify() { for (const x of S.map.values()) Object.assign(x, classify(x.raw, x.pagina, x.destino)); }\n  function renderMinhas() {\n    minhas.replaceChildren();\n    custom.forEach(([n], i) => {\n      const c = h('span', 'display:inline-flex;gap:4px;align-items:center;padding:2px 8px;border-radius:12px;background:#e0f6f5;font-size:12px;', n + ' ');\n      const x = h('button', 'border:0;background:transparent;cursor:pointer;font-size:14px;color:#5b7480;', '\u00d7');\n      x.title = 'Remover categoria';\n      x.onclick = () => { custom.splice(i, 1); saveCustom(); };\n      c.append(x); minhas.append(c);\n    });\n  }\n  function saveCustom() {\n    try { localStorage.setItem(LS, JSON.stringify(custom)); } catch (e) {}\n    buildCats(); reclassify(); renderMinhas(); render();\n  }\n  bNova.onclick = () => {\n    const v = nova.value; const i = v.indexOf(':');\n    if (i < 1 || !v.slice(i + 1).trim()) { status.textContent = 'Use o formato  Nome: palavra1, palavra2'; return; }\n    const n = v.slice(0, i).trim();\n    custom = custom.filter((c) => c[0] !== n);\n    custom.unshift([n, v.slice(i + 1)]);\n    nova.value = ''; saveCustom();\n  };\n  function renderChips() {\n    const keep = S.cat; S.cat = '';\n    const base = filtered(); S.cat = keep;\n    const cnt = new Map();\n    for (const x of base) for (const c of x.cats) cnt.set(c, (cnt.get(c) || 0) + 1);\n    chips.replaceChildren();\n    const chip = (n, k, col) => {\n      const on = S.cat === n;\n      const c = h('button', `padding:4px 9px;border-radius:14px;cursor:pointer;font:600 12px system-ui,sans-serif;border:1.5px solid ${col};background:${on ? col : '#fff'};color:${on ? '#fff' : '#1c2b36'};`, `${n} (${k})`);\n      c.onclick = () => { S.cat = on ? '' : n; render(); };\n      chips.append(c);\n    };\n    chip('', base.length, T); chips.lastChild.textContent = `Todas (${base.length})`;\n    [...cnt.entries()].sort((a, b) => (a[0] === 'Outros') - (b[0] === 'Outros') || b[1] - a[1]).forEach(([n, k]) => chip(n, k, catColor(n)));\n    if (S.cat && !cnt.has(S.cat)) chip(S.cat, 0, catColor(S.cat));\n  }\n\n  function render() {\n    renderChips();\n    const a = filtered();\n    list.replaceChildren();\n    const cnt = { 'V\u00eddeo': 0, 'Imagem': 0, 'Carrossel': 0 };\n    for (const x of S.map.values()) if (cnt[x.tipo] != null) cnt[x.tipo]++;\n    status.textContent = `${S.map.size} an\u00fancios lidos (${cnt['V\u00eddeo']} v\u00eddeo \u00b7 ${cnt['Imagem']} imagem \u00b7 ${cnt['Carrossel']} carrossel) \u2014 mostrando ${a.length}.`;\n    a.slice(0, 400).forEach((x, i) => {\n      const c = h('div', 'display:flex;gap:10px;background:#fff;border:1px solid #e3eef0;border-radius:10px;padding:8px;margin-bottom:8px;');\n      const th = h('div', 'width:84px;height:84px;flex:none;border-radius:8px;background:#e3eef0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:26px;color:#7a959f;', x.thumb ? null : (x.tipo === 'V\u00eddeo' ? '\u25b6' : '\ud83d\uddbc'));\n      if (x.thumb) { const im = h('img', 'width:100%;height:100%;object-fit:cover;'); im.src = x.thumb; th.append(im); }\n      const b = h('div', 'flex:1;min-width:0;');\n      b.append(h('div', 'font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;', `#${i + 1} \u00b7 ${x.pagina}`));\n      const bs = h('div', 'margin:3px 0;');\n      for (const c of x.cats) bs.append(badge(c + (c.startsWith('Infoproduto') && x.preco ? ` \u00b7 R$ ${Math.round(x.preco)}` : ''), catColor(c), '#fff'));\n      bs.append(\n        badge(`Escala ${x.score}`, T, '#fff'),\n        badge(x.tipo, '#e0f6f5'),\n        badge(`${x.dias} dias`, '#fff4d6'),\n        badge(`${x.vers} ${x.vers > 1 ? 'vers\u00f5es' : 'vers\u00e3o'}`, x.vers > 1 ? '#ffe1e1' : '#eef2f3'),\n        badge(`in\u00edcio ${fmt(x.start)}`, '#eef2f3'),\n        badge(x.inactive ? 'Inativo' : 'Ativo', x.inactive ? '#eee' : '#dff5e3'));\n      b.append(bs);\n      if (x.destino) b.append(h('div', 'font-size:11px;color:#5b7480;', '\u2197 ' + x.destino));\n      if (x.copy) b.append(h('div', 'font-size:12px;color:#33454f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;', x.copy));\n      const links = h('div', 'margin-top:4px;display:flex;gap:10px;font-size:12px;');\n      const a1 = h('a', `color:${T};font-weight:600;`, 'Abrir an\u00fancio'); a1.href = 'https://www.facebook.com/ads/library/?id=' + x.id; a1.target = '_blank';\n      const a2 = h('a', `color:${T};font-weight:600;cursor:pointer;`, 'Ver na p\u00e1gina');\n      a2.onclick = () => { if (x.el && x.el.isConnected) { x.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); x.el.style.outline = `3px solid ${T}`; setTimeout(() => (x.el.style.outline = ''), 2500); } };\n      links.append(a1, a2);\n      b.append(links);\n      c.append(th, b);\n      list.append(c);\n    });\n    if (!a.length) list.append(h('div', 'padding:20px;color:#5b7480;text-align:center;', S.map.size ? 'Nenhum an\u00fancio com esses filtros.' : 'Nenhum an\u00fancio lido ainda. Confira se voc\u00ea est\u00e1 em facebook.com/ads/library com resultados na tela.'));\n  }\n\n  async function autoScroll() {\n    if (S.busy) return;\n    S.busy = true; S.stop = false;\n    const alvo = +qtd.value || 150;\n    let last = -1, stall = 0;\n    while (!S.stop) {\n      scan();\n      status.textContent = `Rolando\u2026 ${S.map.size}/${alvo} an\u00fancios lidos`;\n      if (S.map.size >= alvo) break;\n      if (S.map.size === last) { if (++stall >= 5) break; } else stall = 0;\n      last = S.map.size;\n      window.scrollTo(0, document.documentElement.scrollHeight);\n      await sleep(1600);\n    }\n    S.busy = false;\n    render();\n  }\n\n  function csv() {\n    const cols = ['posicao', 'id', 'pagina', 'categoria', 'categoria_2', 'preco_detectado', 'formato', 'inicio', 'dias_no_ar', 'versoes', 'status', 'indice_escala', 'destino', 'texto', 'link'];\n    const esc = (v) => '\"' + String(v ?? '').replace(/\"/g, '\"\"').replace(/\\s+/g, ' ') + '\"';\n    const rows = filtered().map((x, i) => [i + 1, x.id, x.pagina, x.cats[0], x.cats[1] || '', x.preco ? Math.round(x.preco) : '', x.tipo, fmt(x.start), x.dias, x.vers, x.inactive ? 'Inativo' : 'Ativo', x.score, x.destino, x.copy, 'https://www.facebook.com/ads/library/?id=' + x.id].map(esc).join(';'));\n    const blob = new Blob(['\ufeff' + cols.join(';') + '\\n' + rows.join('\\n')], { type: 'text/csv;charset=utf-8' });\n    const a = document.createElement('a');\n    a.href = URL.createObjectURL(blob);\n    a.download = 'espiao-anuncios-' + new Date().toISOString().slice(0, 10) + '.csv';\n    document.body.append(a); a.click(); a.remove();\n  }\n\n  bScroll.onclick = autoScroll;\n  bStop.onclick = () => { S.stop = true; };\n  bScan.onclick = () => { scan(); render(); };\n  bCsv.onclick = csv;\n  for (const e of [fTipo, fOrd, fAtivo]) e.onchange = render;\n  for (const e of [fMin, fBusca]) e.oninput = render;\n\n  renderMinhas(); scan(); render();\n})();\n";const href='javascript:'+encodeURIComponent(CODE);const bm=document.getElementById('bm');bm.href=href;bm.addEventListener('click',e=>{e.preventDefault();document.getElementById('ok').textContent='Arraste o botão para a barra de favoritos — clicar aqui não faz nada.'});
-document.getElementById('cp').addEventListener('click',async()=>{const ok=document.getElementById('ok');try{await navigator.clipboard.writeText(href);ok.textContent='Copiado!'}catch(e){ok.textContent='Não deu para copiar automaticamente.'}});}</script>
-</body></html>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:16px}
+.tools input[type=search]{flex:1;min-width:180px}
+.tools label{display:flex;gap:6px;align-items:center;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0}
+.chip{min-height:34px;padding:4px 12px;border-radius:18px;font-size:13px;border-width:1.5px;color:var(--ink);background:var(--card)}
+.chip.on{color:#fff}
+.kpis{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mut);padding-bottom:6px}
+.kpis b{font:700 22px "Space Grotesk",sans-serif;color:var(--ink);margin-right:4px}
+.mine{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:4px}
+.mine input{flex:1;min-width:220px}
+.tag{display:inline-flex;align-items:center;gap:2px;padding:2px 4px 2px 10px;border-radius:14px;background:var(--soft);font-size:13px}
+.tag button{min-height:26px;padding:0 6px;border:0;color:var(--mut)}
+</style>
+<main class="wrap" id="main">
+<div id="empty"></div>
+<div id="res" class="hide">
+<div class="kpis" id="kpis"></div>
+<div class="tools">
+<select id="ord" aria-label="Ordenar"><option value="score">Mais escalados</option><option value="antigos">Início mais antigo</option><option value="recentes">Início mais recente</option><option value="vers">Mais versões</option><option value="dias">Mais dias no ar</option></select>
+<select id="fTipo" aria-label="Formato"><option value="">Todos os formatos</option><option>Vídeo</option><option>Imagem</option><option>Carrossel</option><option value="Outro">Outro</option></select>
+<label><input type="checkbox" id="fAtivo" style="min-height:0;width:18px;height:18px"> Só ativos</label>
+<label>Mín. dias <input type="number" id="fMin" value="0" min="0" style="width:80px"></label>
+<input type="search" id="fTxt" placeholder="Filtrar por página, texto ou site">
+<button type="button" id="bCsv">Baixar CSV</button>
+</div>
+<div class="chips" id="chips"></div>
+<div class="mine"><input id="nova" placeholder="Nova categoria — ex.: Bíblia: biblia, etiope, 88 livros"><button type="button" id="bNova">＋ Categoria</button><span id="tags" style="display:contents"></span></div>
+</div>
+</main>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding:14px 0 48px}
+.ad{background:var(--card);border:1px solid var(--ln);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.th{position:relative;aspect-ratio:1/1;background:var(--soft);cursor:pointer;border:0;padding:0;border-radius:0;min-height:0;display:block;width:100%}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;color:var(--mut)}
+.th .play{position:absolute;inset:0;display:grid;place-items:center}
+.th .play span{width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:22px;padding-left:4px}
+.rk{position:absolute;top:8px;left:8px;background:var(--ink);color:var(--bg);font:700 14px "Space Grotesk",sans-serif;padding:3px 9px;border-radius:8px}
+.fm{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.92);color:#10232a;font-size:12px;font-weight:600;padding:3px 8px;border-radius:8px}
+.bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pg{display:flex;gap:8px;align-items:center;font-weight:600}
+.pg img{width:26px;height:26px;border-radius:50%;flex:none}
+.pg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bs{display:flex;flex-wrap:wrap;gap:4px}
+.b{font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--soft);white-space:nowrap}
+.b.c{color:#fff}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center;background:var(--bg);border-radius:10px;padding:6px 2px}
+.st b{display:block;font:700 18px "Space Grotesk",sans-serif}.st small{color:var(--mut);font-size:12px}
+.tx{font-size:14px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ft{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin-top:auto}
+.ft button{min-height:34px;padding:3px 12px;font-size:13px}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:24px;margin:24px 0;max-width:760px}
+.box ol{padding-left:20px;margin:12px 0 0}.box li{margin-bottom:8px}
+</style>
+<div class="wrap"><div class="grid" id="grid"></div></div>
+
+<style>
+dialog{border:0;border-radius:16px;padding:0;width:min(940px,96vw);max-height:92vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,20,22,.6)}
+.md{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.md .mv{background:#000;display:flex;align-items:center;justify-content:center;min-height:300px;max-height:92vh}
+.md .mv video,.md .mv img{max-width:100%;max-height:88vh;display:block}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%}
+.gal img{flex:none;width:100%;scroll-snap-align:center;object-fit:contain}
+.md .mi{padding:18px;overflow:auto;max-height:92vh;display:flex;flex-direction:column;gap:10px}
+.md pre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;margin:0;background:var(--bg);padding:10px;border-radius:10px}
+.md .x{position:sticky;top:0;align-self:flex-end;min-height:36px}
+.md a{color:var(--td);font-weight:600}
+@media(max-width:720px){.md{grid-template-columns:1fr}.md .mv{max-height:60vh}}
+.cfg .mi{max-width:560px}
+</style>
+<dialog id="dlg"><div class="md" id="mdBody"></div></dialog>
+<dialog id="cfg" class="cfg"><div style="padding:22px;display:flex;flex-direction:column;gap:12px;max-width:560px">
+<h2 style="font-size:22px">Chave do Apify</h2>
+<p style="margin:0;color:var(--mut)">O app busca os anúncios na Biblioteca da Meta através do Apify. A chave fica salva só neste navegador — não vai para o GitHub.</p>
+<ol style="margin:0;padding-left:20px;color:var(--mut)"><li>Crie uma conta grátis em apify.com</li><li>Vá em Settings → API &amp; Integrations e copie o <b>Personal API token</b></li><li>Cole aqui embaixo e salve</li></ol>
+<input id="tok" type="password" placeholder="apify_api_..." autocomplete="off">
+<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="bTokDel">Apagar chave</button><button type="button" id="bTokX">Fechar</button><button type="button" class="p" id="bTokOk">Salvar</button></div>
+<p style="margin:0;font-size:13px;color:var(--mut)">Custo do robô de anúncios do Apify: cerca de US$ 5,80 a cada 1.000 anúncios no plano grátis, que vem com US$ 5 de crédito por mês.</p>
+</div></dialog>
+
+<script src="categorias.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const E = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const U = (u) => (typeof u === 'string' && /^https:\/\//.test(u) ? E(u) : '');
+const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const ACTOR = 'apify~facebook-ads-scraper';
+const API = 'https://api.apify.com/v2';
+let ADS = [], CATF = '', RUN = null, ABORT = false;
+const T = '#0fb5ae';
+
+// ---------- normalização dos itens do Apify ----------
+const g = (o, ...ks) => { for (const k of ks) { const v = k.split('.').reduce((a, p) => (a == null ? a : a[p]), o); if (v != null && v !== '') return v; } };
+const toDate = (v) => { if (v == null || v === '') return null; if (typeof v === 'number') return new Date(v < 1e12 ? v * 1000 : v); if (/^\d+$/.test(v)) return toDate(+v); const d = new Date(v); return isNaN(d) ? null : d; };
+const txt = (v) => (v == null ? '' : typeof v === 'string' ? v : g(v, 'text', 'markup.__html') || '').replace(/<[^>]+>/g, '');
+function norm(it) {
+  const sn = it.snapshot || {};
+  const id = String(g(it, 'adArchiveID', 'adArchiveId', 'ad_archive_id', 'id') || '');
+  const pagina = g(it, 'pageName', 'page_name', 'snapshot.pageName', 'snapshot.page_name') || '—';
+  const videos = g(sn, 'videos') || [], images = g(sn, 'images') || [], cards = g(sn, 'cards') || [];
+  const fmt = String(g(sn, 'displayFormat', 'display_format') || '').toUpperCase();
+  const vid = (c) => g(c || {}, 'videoHdUrl', 'video_hd_url', 'videoSdUrl', 'video_sd_url');
+  const img = (c) => g(c || {}, 'resizedImageUrl', 'resized_image_url', 'originalImageUrl', 'original_image_url', 'videoPreviewImageUrl', 'video_preview_image_url');
+  const vc = videos[0] || cards.find(vid);
+  let tipo = 'Outro';
+  if (fmt === 'VIDEO' || videos.length) tipo = 'Vídeo';
+  else if (/CAROUSEL|DCO|DPA|MULTI/.test(fmt) || cards.length > 1) tipo = 'Carrossel';
+  else if (fmt === 'IMAGE' || images.length) tipo = 'Imagem';
+  else if (cards.length === 1) tipo = vid(cards[0]) ? 'Vídeo' : 'Imagem';
+  const thumb = img(vc) || img(images[0]) || img(cards[0]) || '';
+  const gal = images.map(img).concat(cards.map(img)).filter(Boolean);
+  const body = txt(g(sn, 'body')) || txt(g(cards[0] || {}, 'body')) || '';
+  const title = txt(g(sn, 'title')) || txt(g(cards[0] || {}, 'title')) || '';
+  const cta = g(sn, 'ctaText', 'cta_text') || '';
+  const link = g(sn, 'linkUrl', 'link_url') || g(cards[0] || {}, 'linkUrl', 'link_url') || '';
+  let destino = ''; try { destino = new URL(link).hostname.replace(/^www\./, ''); } catch (e) {}
+  const start = toDate(g(it, 'startDate', 'start_date', 'startDateFormatted'));
+  const endRaw = toDate(g(it, 'endDate', 'end_date', 'endDateFormatted'));
+  const ativo = g(it, 'isActive', 'is_active');
+  const inactive = ativo === false;
+  const end = inactive && endRaw ? endRaw : new Date();
+  const dias = start ? Math.max(1, Math.round((end - start) / 864e5) + 1) : 0;
+  const vers = +g(it, 'collationCount', 'collation_count') || 1;
+  const score = Math.round((dias + 10 * (vers - 1)) * (inactive ? 0.5 : 1));
+  const raw = [body, title, cta, g(sn, 'caption') || '', g(sn, 'linkDescription', 'link_description') || ''].join(' ');
+  const c = window.CAT.classify(raw, pagina, destino);
+  return { id, pagina, avatar: g(sn, 'pageProfilePictureUrl', 'page_profile_picture_url') || '', tipo, thumb, gal, video: vid(vc) || '', body, title, cta, link, destino, start: start ? +start : 0, dias, vers, inactive, score, raw, cats: c.cats, preco: c.preco, plat: [].concat(g(it, 'publisherPlatform', 'publisher_platform') || []) };
+}
+
+// ---------- Apify ----------
+function libUrl(q, pais, st, mt) {
+  if (/^https?:\/\//.test(q)) return q;
+  const p = new URLSearchParams({ active_status: st, ad_type: 'all', country: pais, q, search_type: 'keyword_unordered', media_type: mt });
+  return 'https://www.facebook.com/ads/library/?' + p;
+}
+async function api(path, opt) {
+  const tok = ls.get('vspy_token', '');
+  const r = await fetch(API + path + (path.includes('?') ? '&' : '?') + 'token=' + encodeURIComponent(tok), opt);
+  if (r.status === 401) throw new Error('Chave do Apify inválida. Confira em ⚙ Chave Apify.');
+  if (r.status === 402) throw new Error('Créditos do Apify acabaram neste mês.');
+  if (!r.ok) throw new Error('Apify respondeu ' + r.status + ': ' + (await r.text()).slice(0, 200));
+  return r.json();
+}
+async function buscar(params) {
+  const { q, pais, st, mt, qtd, desde } = params;
+  const input = { startUrls: [{ url: libUrl(q, pais, st, mt) }], resultsLimit: qtd, isDetailsPerAd: false, includeAboutPage: false, onlyTotal: false };
+  if (st !== 'all') input.activeStatus = st;
+  if (desde) input.onlyAdsNewerThan = desde;
+  setProg('Iniciando a busca…');
+  const run = (await api(`/acts/${ACTOR}/runs`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) })).data;
+  RUN = run.id; ABORT = false;
+  const t0 = Date.now();
+  let info = run;
+  while (['READY', 'RUNNING'].includes(info.status)) {
+    if (ABORT) { await api(`/actor-runs/${RUN}/abort`, { method: 'POST' }).catch(() => {}); throw new Error('Busca cancelada.'); }
+    info = (await api(`/actor-runs/${RUN}?waitForFinish=10`)).data;
+    let n = 0; try { n = (await api(`/datasets/${info.defaultDatasetId}`)).data.itemCount || 0; } catch (e) {}
+    setProg(`Coletando anúncios… ${n} de até ${qtd} · ${Math.round((Date.now() - t0) / 1000)}s`);
+  }
+  if (info.status !== 'SUCCEEDED') throw new Error('A busca no Apify terminou com status ' + info.status + '.');
+  setProg('Organizando os anúncios…');
+  const items = await api(`/datasets/${info.defaultDatasetId}/items?clean=true&format=json`);
+  return items.filter((x) => !x.error && !x.errorDescription);
+}
+
+// ---------- UI ----------
+function setProg(t) { $('prog').classList.toggle('hide', !t); $('progT').textContent = t || ''; }
+function filtered(ignoreCat) {
+  const q = $('fTxt').value.trim().toLowerCase(), tp = $('fTipo').value, min = +$('fMin').value || 0, so = $('fAtivo').checked;
+  const a = ADS.filter((x) => (ignoreCat || !CATF || x.cats.includes(CATF)) && (!tp || x.tipo === tp) && (!so || !x.inactive) && x.dias >= min && (!q || (x.pagina + ' ' + x.raw + ' ' + x.destino).toLowerCase().includes(q)));
+  const k = $('ord').value;
+  a.sort((x, y) => k === 'antigos' ? (x.start || 9e15) - (y.start || 9e15) : k === 'recentes' ? y.start - x.start : k === 'vers' ? y.vers - x.vers || y.dias - x.dias : k === 'dias' ? y.dias - x.dias : y.score - x.score);
+  return a;
+}
+const fmtD = (t) => (t ? new Date(t).toLocaleDateString('pt-BR') : '—');
+function render() {
+  const empty = !ADS.length;
+  $('res').classList.toggle('hide', empty);
+  $('empty').innerHTML = empty ? emptyHtml() : '';
+  if (empty) { $('grid').innerHTML = ''; return; }
+  const base = filtered(true);
+  const cnt = new Map(); for (const x of base) for (const c of x.cats) cnt.set(c, (cnt.get(c) || 0) + 1);
+  const chip = (n, label, col) => `<button class="chip${CATF === n ? ' on' : ''}" data-cat="${E(n)}" style="border-color:${col};${CATF === n ? 'background:' + col : ''}">${E(label)}</button>`;
+  $('chips').innerHTML = chip('', `Todas (${base.length})`, T) + [...cnt].sort((a, b) => (a[0] === 'Outros') - (b[0] === 'Outros') || b[1] - a[1]).map(([n, k]) => chip(n, `${n} (${k})`, window.CAT.catColor(n))).join('');
+  const a = filtered();
+  const by = (t) => a.filter((x) => x.tipo === t).length;
+  $('kpis').innerHTML = `<span><b>${a.length}</b>anúncios</span><span><b>${by('Vídeo')}</b>vídeos</span><span><b>${by('Imagem')}</b>imagens</span><span><b>${by('Carrossel')}</b>carrosséis</span><span><b>${a.filter((x) => x.vers > 1).length}</b>com várias versões</span>`;
+  $('tags').innerHTML = window.CAT.custom().map(([n], i) => `<span class="tag">${E(n)}<button data-del="${i}" aria-label="Remover ${E(n)}">×</button></span>`).join('');
+  $('grid').innerHTML = a.slice(0, 600).map((x, i) => `<article class="ad">
+<button class="th" data-open="${E(x.id)}" aria-label="Ver anúncio">${x.thumb ? `<img loading="lazy" src="${U(x.thumb)}" alt="">` : `<span class="ph">${x.tipo === 'Vídeo' ? '▶' : '🖼'}</span>`}${x.tipo === 'Vídeo' && x.thumb ? '<span class="play"><span>▶</span></span>' : ''}<span class="rk">#${i + 1}</span><span class="fm">${E(x.tipo)}</span></button>
+<div class="bd"><div class="pg">${x.avatar ? `<img src="${U(x.avatar)}" alt="">` : ''}<span>${E(x.pagina)}</span></div>
+<div class="bs">${x.cats.map((c) => `<span class="b c" style="background:${window.CAT.catColor(c)}">${E(c)}${c.startsWith('Infoproduto') && x.preco ? ' · R$ ' + Math.round(x.preco) : ''}</span>`).join('')}${x.inactive ? '<span class="b">Inativo</span>' : ''}</div>
+<div class="st"><div><b>${x.score}</b><small>escala</small></div><div><b>${x.dias}</b><small>dias no ar</small></div><div><b>${x.vers}</b><small>${x.vers > 1 ? 'versões' : 'versão'}</small></div></div>
+<div class="tx">${E(x.body || x.title)}</div>
+<div class="ft"><span>início ${fmtD(x.start)}${x.destino ? ' · ' + E(x.destino) : ''}</span><button data-open="${E(x.id)}">Ver</button></div></div></article>`).join('') || '<p style="color:var(--mut)">Nenhum anúncio com esses filtros.</p>';
+}
+function emptyHtml() {
+  const tem = !!ls.get('vspy_token', '');
+  return `<div class="box"><h2 style="font-size:24px">${tem ? 'Faça sua primeira busca' : 'Configure em 1 minuto'}</h2><ol>
+${tem ? '' : '<li>Clique em <b>⚙ Chave Apify</b> e cole sua chave (conta grátis no Apify).</li>'}
+<li>Digite uma palavra do nicho ou o nome do concorrente e clique em <b>Buscar</b>.</li>
+<li>O app mostra os anúncios ranqueados pelos mais escalados, separados por nicho e formato.</li></ol>
+<p style="color:var(--mut);margin:12px 0 0;font-size:14px">Escala = dias no ar + 10 pontos por versão extra do mesmo criativo. Inativos valem metade.</p></div>`;
+}
+function abrir(id) {
+  const x = ADS.find((a) => a.id === id); if (!x) return;
+  const media = x.video ? `<video src="${U(x.video)}" poster="${U(x.thumb)}" controls playsinline></video>` : x.gal.length > 1 ? `<div class="gal">${x.gal.map((s) => `<img src="${U(s)}" alt="">`).join('')}</div>` : x.thumb ? `<img src="${U(x.thumb)}" alt="">` : '<span style="color:#fff">Sem mídia</span>';
+  $('mdBody').innerHTML = `<div class="mv">${media}</div><div class="mi"><button class="x" id="mdX">Fechar ✕</button>
+<h3 style="font-size:20px">${E(x.pagina)}</h3>
+<div class="bs">${x.cats.map((c) => `<span class="b c" style="background:${window.CAT.catColor(c)}">${E(c)}</span>`).join('')}<span class="b">${E(x.tipo)}</span><span class="b">${x.inactive ? 'Inativo' : 'Ativo'}</span></div>
+<div class="st"><div><b>${x.score}</b><small>escala</small></div><div><b>${x.dias}</b><small>dias no ar</small></div><div><b>${x.vers}</b><small>versões</small></div></div>
+<div style="font-size:14px;color:var(--mut)">Início ${fmtD(x.start)}${x.plat.length ? ' · ' + E(x.plat.join(', ').toLowerCase()) : ''}${x.preco ? ' · preço no anúncio R$ ' + Math.round(x.preco) : ''}</div>
+${x.title ? `<b>${E(x.title)}</b>` : ''}<pre>${E(x.body || '(sem texto)')}</pre>
+${x.cta ? `<div>Botão: <b>${E(x.cta)}</b></div>` : ''}
+${x.link ? `<div>Destino: <a href="${U(x.link)}" target="_blank" rel="noopener">${E(x.destino || x.link)}</a></div>` : ''}
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="mdCopy">Copiar texto</button>${x.video ? `<a href="${U(x.video)}" target="_blank" rel="noopener" style="align-self:center">Baixar vídeo</a>` : ''}</div>
+<div style="font-size:12px;color:var(--mut)">ID ${E(x.id)}</div></div>`;
+  $('dlg').showModal();
+  $('mdX').onclick = () => $('dlg').close();
+  $('mdCopy').onclick = async (e) => { try { await navigator.clipboard.writeText(x.body); e.target.textContent = 'Copiado!'; } catch (er) { e.target.textContent = 'Não deu para copiar'; } };
+}
+function csv() {
+  const cols = ['posicao', 'id', 'pagina', 'categoria', 'categoria_2', 'preco_detectado', 'formato', 'inicio', 'dias_no_ar', 'versoes', 'status', 'indice_escala', 'destino', 'titulo', 'texto', 'link_biblioteca'];
+  const q = (v) => '"' + String(v ?? '').replace(/"/g, '""').replace(/\s+/g, ' ') + '"';
+  const rows = filtered().map((x, i) => [i + 1, x.id, x.pagina, x.cats[0], x.cats[1] || '', x.preco ? Math.round(x.preco) : '', x.tipo, fmtD(x.start), x.dias, x.vers, x.inactive ? 'Inativo' : 'Ativo', x.score, x.destino, x.title, x.body, 'https://www.facebook.com/ads/library/?id=' + x.id].map(q).join(';'));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + cols.join(';') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'espiao-meta-' + new Date().toLocaleDateString('pt-BR').split('/').reverse().join('-') + '.csv';
+  document.body.append(a); a.click(); a.remove();
+}
+
+// ---------- histórico (reabre sem gastar créditos) ----------
+function hist() {
+  const h = ls.get('vspy_hist', []);
+  $('hist').innerHTML = h.length ? 'Buscas salvas: ' + h.map((x, i) => `<button data-h="${i}" title="${E(fmtD(x.quando))}">${E(x.q)} · ${x.ads.length}</button>`).join('') : '';
+}
+function salvar(q, ads) {
+  let h = ls.get('vspy_hist', []).filter((x) => x.q !== q);
+  h.unshift({ q, quando: Date.now(), ads: ads.map(({ raw, cats, preco, ...r }) => ({ ...r, raw })) });
+  h = h.slice(0, 8);
+  while (h.length) { try { localStorage.setItem('vspy_hist', JSON.stringify(h)); break; } catch (e) { h.pop(); } }
+  hist();
+}
+function reclass() { for (const x of ADS) Object.assign(x, window.CAT.classify(x.raw, x.pagina, x.destino)); }
+
+// ---------- eventos ----------
+$('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!ls.get('vspy_token', '')) { $('cfg').showModal(); return; }
+  const p = { q: $('q').value.trim(), pais: $('pais').value, st: $('st').value, mt: $('mt').value, qtd: Math.min(1000, Math.max(10, +$('qtd').value || 100)), desde: $('desde').value };
+  $('bGo').disabled = true;
+  try {
+    const items = await buscar(p);
+    const seen = new Set();
+    ADS = items.map(norm).filter((x) => x.id && !seen.has(x.id) && seen.add(x.id));
+    CATF = '';
+    salvar(p.q, ADS);
+    setProg(ADS.length ? '' : 'Nenhum anúncio encontrado para essa busca.');
+    render();
+  } catch (er) { setProg(er.message); $('prog').querySelector('.bar').classList.add('hide'); }
+  finally { $('bGo').disabled = false; RUN = null; setTimeout(() => $('prog').querySelector('.bar').classList.remove('hide'), 0); }
+});
+$('bAbort').onclick = () => { if (RUN) ABORT = true; else setProg(''); };
+$('hist').addEventListener('click', (e) => { const b = e.target.closest('[data-h]'); if (!b) return; const h = ls.get('vspy_hist', [])[+b.dataset.h]; if (!h) return; ADS = h.ads; reclass(); CATF = ''; $('q').value = h.q; render(); });
+$('chips').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; CATF = CATF === b.dataset.cat ? '' : b.dataset.cat; render(); });
+$('grid').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) abrir(b.dataset.open); });
+$('dlg').addEventListener('click', (e) => { if (e.target === $('dlg')) $('dlg').close(); });
+$('dlg').addEventListener('close', () => { const v = $('dlg').querySelector('video'); if (v) v.pause(); });
+for (const id of ['ord', 'fTipo', 'fAtivo']) $(id).addEventListener('change', render);
+for (const id of ['fMin', 'fTxt']) $(id).addEventListener('input', render);
+$('bCsv').onclick = csv;
+$('bNova').onclick = () => {
+  const v = $('nova').value, i = v.indexOf(':');
+  if (i < 1 || !v.slice(i + 1).trim()) { $('nova').setCustomValidity('Use o formato  Nome: palavra1, palavra2'); $('nova').reportValidity(); return; }
+  $('nova').setCustomValidity('');
+  const n = v.slice(0, i).trim();
+  window.CAT.setCustom([[n, v.slice(i + 1)], ...window.CAT.custom().filter((c) => c[0] !== n)]);
+  $('nova').value = ''; reclass(); render();
+};
+$('nova').addEventListener('input', () => $('nova').setCustomValidity(''));
+$('tags').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (!b) return; const c = window.CAT.custom(); c.splice(+b.dataset.del, 1); window.CAT.setCustom(c); reclass(); render(); });
+$('bCfg').onclick = () => { $('tok').value = ls.get('vspy_token', ''); $('cfg').showModal(); };
+$('bTokX').onclick = () => $('cfg').close();
+$('bTokOk').onclick = () => { ls.set('vspy_token', $('tok').value.trim()); $('cfg').close(); render(); };
+$('bTokDel').onclick = () => { try { localStorage.removeItem('vspy_token'); } catch (e) {} $('tok').value = ''; render(); };
+
+// abre com a última busca salva
+const h0 = ls.get('vspy_hist', [])[0];
+if (h0) { ADS = h0.ads; reclass(); $('q').value = h0.q; }
+hist(); render();
+}
+</script>
+</body>
+</html>

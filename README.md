@@ -8,14 +8,28 @@ Favorito (bookmarklet) do Chrome que abre um painel por cima da [Biblioteca de A
 - **Categorias por nicho**: infoproduto low ticket, infoproduto médio/high ticket, encapsulados, mercado imobiliário, construtora, clínica de estética, odontologia, concursos, religioso e outras — mais categorias próprias (`Nome: palavra1, palavra2`), salvas no navegador
 - **Rolagem automática** até a quantidade escolhida e **exportação em CSV**
 
+## App (index.html) — busca dentro do próprio app
+
+O `index.html` é o app completo: você digita a palavra-chave, o concorrente ou o link da página, e ele busca os anúncios na Biblioteca da Meta pelo [Apify](https://apify.com) (robô `apify/facebook-ads-scraper`), sem abrir o Facebook.
+
+1. Ative o GitHub Pages (Settings → Pages → branch `main`) e abra `https://bruno1id.github.io/espi-o-meta/`.
+2. Clique em **⚙ Chave Apify** e cole o seu *Personal API token* do Apify (fica salvo só no navegador, nunca no repositório).
+3. Escolha país, status, formato, quantidade e data inicial e clique em **Buscar**.
+4. Veja o ranking, filtre por nicho (chips), formato e dias no ar, abra o anúncio para assistir ao vídeo ou ver as imagens, e baixe o CSV.
+
+As últimas 8 buscas ficam salvas no navegador e reabrem sem gastar créditos.
+
+Custo do Apify: cerca de US$ 5,80 por 1.000 anúncios no plano grátis (que vem com US$ 5 de crédito por mês).
+
 ## Arquivos
 
-- `index.html` — página de instalação com o botão para arrastar para a barra de favoritos
-- `spy.js` — código-fonte do painel (o mesmo que vai dentro do favorito)
+- `index.html` — o app
+- `categorias.js` — regras das categorias por nicho e do ticket de infoproduto
+- `bookmarklet.html` + `spy.js` — versão alternativa: favorito do Chrome que lê a Biblioteca aberta no navegador
 
-## Como usar
+## Favorito (alternativa)
 
-1. Abra `index.html` (ou publique com GitHub Pages) e arraste o botão **🔎 Espião Meta Ads** para a barra de favoritos.
+1. Abra `bookmarklet.html` e arraste o botão **🔎 Espião Meta Ads** para a barra de favoritos.
 2. Na Biblioteca de Anúncios, escolha Brasil → Todos os anúncios e pesquise.
 3. Clique no favorito e depois em **Rolar e escanear**.
 
