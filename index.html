@@ -192,6 +192,28 @@ function norm(it) {
   return { id, pagina, avatar: g(sn, 'pageProfilePictureUrl', 'page_profile_picture_url') || '', tipo, thumb, gal, video: vid(vc) || '', body, title, cta, link, destino, start: start ? +start : 0, dias, vers, inactive, score, raw, cats: c.cats, preco: c.preco, plat: [].concat(g(it, 'publisherPlatform', 'publisher_platform') || []) };
 }
 
+
+// ---------- exemplo (dados ilustrativos, não são anúncios reais) ----------
+let DEMO_ON = false;
+function demo() {
+  const d = (n) => Math.floor(Date.now() / 1000) - n * 86400;
+  const it = (id, page, fmt, dias, vers, text, link, ativo = true) => ({ adArchiveID: 'EX' + id, pageName: page, isActive: ativo, startDate: d(dias), endDate: ativo ? null : d(2), collationCount: vers, publisherPlatform: ['FACEBOOK', 'INSTAGRAM'], snapshot: { displayFormat: fmt, body: { text }, linkUrl: link, ctaText: 'Saiba mais', videos: fmt === 'VIDEO' ? [{}] : [], images: fmt === 'IMAGE' ? [{}] : [], cards: fmt === 'CAROUSEL' ? [{}, {}, {}] : [] } });
+  return [
+    it(1, 'Receitas da Vó Online', 'IMAGE', 64, 6, 'E-book com 200 receitas fit por apenas R$ 19,90. Acesso imediato no seu e-mail.', 'https://pay.kiwify.com.br/exemplo'),
+    it(2, 'Método Corretor Milionário', 'VIDEO', 118, 3, 'Mentoria para corretores que querem vender alto padrão. Aplicação aberta: agende sua sessão estratégica.', 'https://exemplo.com.br/aplicacao'),
+    it(3, 'Residencial Mar Azul', 'CAROUSEL', 45, 8, 'Lançamento da construtora: apartamentos de 2 e 3 quartos na planta, a 100 m da praia. Decorado aberto.', 'https://exemplo.com.br/mar-azul'),
+    it(4, 'Clínica Pele Bela', 'VIDEO', 92, 4, 'Harmonização facial e bioestimulador de colágeno. Agende sua avaliação gratuita.', 'https://wa.me/5583000000000'),
+    it(5, 'Termo Slim', 'VIDEO', 37, 12, 'Termogênico em cápsulas aprovado pela Anvisa. Compre 3 frascos e leve 5.', 'https://exemplo-suplementos.com.br'),
+    it(6, 'Imóveis Litoral PB', 'IMAGE', 21, 2, 'Studio pé na areia em Cabo Branco, ideal para investimento e aluguel por temporada. Financiamento facilitado.', 'https://exemplo-imoveis.com.br'),
+    it(7, 'Curso Teclado do Zero', 'VIDEO', 150, 2, 'Aprenda teclado do zero com aulas 100% online. 12x de R$ 49,70 com certificado.', 'https://pay.hotmart.com/exemplo'),
+    it(8, 'Novena Católica', 'IMAGE', 12, 1, 'Novena de Nossa Senhora em PDF para imprimir. Terço diário com Maria, só R$ 9,90.', 'https://pay.cakto.com.br/exemplo'),
+    it(9, 'Sorriso Lab Odonto', 'CAROUSEL', 30, 1, 'Lentes de contato dental e clareamento com condição especial em dezembro.', 'https://exemplo-odonto.com.br'),
+    it(10, 'Importados Premium', 'IMAGE', 74, 5, 'iPhone 15 Pro lacrado com nota fiscal, envio para todo o Brasil.', 'https://exemplo-importados.com.br'),
+    it(11, 'Moda Praia Sol', 'CAROUSEL', 9, 3, 'Nova coleção de biquínis e moda praia com frete grátis.', 'https://exemplo-moda.com.br', false),
+    it(12, 'Aprova PM', 'IMAGE', 55, 2, 'Mapa de estudos para o concurso PM-SP com questões da banca Vunesp.', 'https://pay.kiwify.com.br/aprova'),
+  ];
+}
+
 // ---------- Apify ----------
 function libUrl(q, pais, st, mt) {
   if (/^https?:\/\//.test(q)) return q;
@@ -249,7 +271,7 @@ function render() {
   $('chips').innerHTML = chip('', `Todas (${base.length})`, T) + [...cnt].sort((a, b) => (a[0] === 'Outros') - (b[0] === 'Outros') || b[1] - a[1]).map(([n, k]) => chip(n, `${n} (${k})`, window.CAT.catColor(n))).join('');
   const a = filtered();
   const by = (t) => a.filter((x) => x.tipo === t).length;
-  $('kpis').innerHTML = `<span><b>${a.length}</b>anúncios</span><span><b>${by('Vídeo')}</b>vídeos</span><span><b>${by('Imagem')}</b>imagens</span><span><b>${by('Carrossel')}</b>carrosséis</span><span><b>${a.filter((x) => x.vers > 1).length}</b>com várias versões</span>`;
+  $('kpis').innerHTML = (DEMO_ON ? '<span style="background:#fff4d6;color:#6b4e00;padding:2px 10px;border-radius:10px;font-weight:600">Exemplo — anúncios ilustrativos, não são reais</span>' : '') + `<span><b>${a.length}</b>anúncios</span><span><b>${by('Vídeo')}</b>vídeos</span><span><b>${by('Imagem')}</b>imagens</span><span><b>${by('Carrossel')}</b>carrosséis</span><span><b>${a.filter((x) => x.vers > 1).length}</b>com várias versões</span>`;
   $('tags').innerHTML = window.CAT.custom().map(([n], i) => `<span class="tag">${E(n)}<button data-del="${i}" aria-label="Remover ${E(n)}">×</button></span>`).join('');
   $('grid').innerHTML = a.slice(0, 600).map((x, i) => `<article class="ad">
 <button class="th" data-open="${E(x.id)}" aria-label="Ver anúncio">${x.thumb ? `<img loading="lazy" src="${U(x.thumb)}" alt="">` : `<span class="ph">${x.tipo === 'Vídeo' ? '▶' : '🖼'}</span>`}${x.tipo === 'Vídeo' && x.thumb ? '<span class="play"><span>▶</span></span>' : ''}<span class="rk">#${i + 1}</span><span class="fm">${E(x.tipo)}</span></button>
@@ -265,6 +287,7 @@ function emptyHtml() {
 ${tem ? '' : '<li>Clique em <b>⚙ Chave Apify</b> e cole sua chave (conta grátis no Apify).</li>'}
 <li>Digite uma palavra do nicho ou o nome do concorrente e clique em <b>Buscar</b>.</li>
 <li>O app mostra os anúncios ranqueados pelos mais escalados, separados por nicho e formato.</li></ol>
+<p style="margin:14px 0 0"><button class="p" id="bDemo" type="button">Ver exemplo</button></p>
 <p style="color:var(--mut);margin:12px 0 0;font-size:14px">Escala = dias no ar + 10 pontos por versão extra do mesmo criativo. Inativos valem metade.</p></div>`;
 }
 function abrir(id) {
@@ -318,15 +341,16 @@ $('f').addEventListener('submit', async (e) => {
     const items = await buscar(p);
     const seen = new Set();
     ADS = items.map(norm).filter((x) => x.id && !seen.has(x.id) && seen.add(x.id));
-    CATF = '';
+    CATF = ''; DEMO_ON = false;
     salvar(p.q, ADS);
     setProg(ADS.length ? '' : 'Nenhum anúncio encontrado para essa busca.');
     render();
-  } catch (er) { setProg(er.message); $('prog').querySelector('.bar').classList.add('hide'); }
+  } catch (er) { setProg(er instanceof TypeError ? 'Não foi possível falar com o Apify daqui. A busca funciona no app publicado no GitHub Pages; neste visualizador use "Ver exemplo".' : er.message); $('prog').querySelector('.bar').classList.add('hide'); }
   finally { $('bGo').disabled = false; RUN = null; setTimeout(() => $('prog').querySelector('.bar').classList.remove('hide'), 0); }
 });
+$('main').addEventListener('click', (e) => { if (e.target.id === 'bDemo') { DEMO_ON = true; ADS = demo().map(norm); CATF = ''; render(); } });
 $('bAbort').onclick = () => { if (RUN) ABORT = true; else setProg(''); };
-$('hist').addEventListener('click', (e) => { const b = e.target.closest('[data-h]'); if (!b) return; const h = ls.get('vspy_hist', [])[+b.dataset.h]; if (!h) return; ADS = h.ads; reclass(); CATF = ''; $('q').value = h.q; render(); });
+$('hist').addEventListener('click', (e) => { const b = e.target.closest('[data-h]'); if (!b) return; const h = ls.get('vspy_hist', [])[+b.dataset.h]; if (!h) return; ADS = h.ads; reclass(); CATF = ''; DEMO_ON = false; $('q').value = h.q; render(); });
 $('chips').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; CATF = CATF === b.dataset.cat ? '' : b.dataset.cat; render(); });
 $('grid').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) abrir(b.dataset.open); });
 $('dlg').addEventListener('click', (e) => { if (e.target === $('dlg')) $('dlg').close(); });
